@@ -6,19 +6,19 @@ import [
 ]
 
 #? When enabled, user will be prompted before proceeding with computation
-const ITERATIVE Bool <- false
+const ITERATIVE <- false
 
 #? Interval in millisecond between each iteration
 #? When ITERATIVE mode is enabled, this is ignored
-const INTERVAL_MS Int <- 100
+const INTERVAL_MS <- 100
 
 #? When enabled, ansi escape codes will be used to redraw the output
-const REDRAW Bool <- true
+const REDRAW <- true
 
 #? Directions
-const R Text <- "R"
-const L Text <- "L"
-const S Text <- "S"
+const R <- "R"
+const L <- "L"
+const S <- "S"
 
 #? Describe the transition between TM states
 Transition <
@@ -37,7 +37,7 @@ State <
 	label Text
 
 	#? Exiting edges from the state based on the input mapped to a transition
-	#           input => transition
+	#? input => transition
 	transitions [Text => Transition]
 >
 
@@ -132,146 +132,157 @@ produce(machine Machine, conf Configuration) => Configuration {
 
 ################################################################################
 
-const STATES_PRESETS [Text => [Text => State]] <- [
+#? name => states => input => transition
+const MACHINES_PRESETS [Text => [Text => [Text => Transition]]] <- [
 
 	"bitflip" => [
-		"initial" => State.<"initial", [
+		"initial" => [
 			"0" => <"1", R, "initial">
 			"1" => <"0", R, "initial">
 			"_" => <"_", L, "q1">
-		]>
-		"q1" => State.<"q1", [
+		]
+		"q1" => [
 			"0" => <"0", L, "accept">
 			"1" => <"1", L, "accept">
 			"_" => <"_", L, "accept">
-		]>
-		"accept" => State.<label: "accept">
-		"reject" => State.<label: "reject">
-	],
+		]
+		"accept" => [=>]
+		"reject" => [=>]
+	]
 
 	#? f(x, y) = x + y; x,y € N0;
 	#? input: w0z; w,z base 1 representation of x and y
 	#? output: wz0
 	"unary_sum" => [
-		"initial" => State.<"initial", [
+		"initial" => [
 			"1" => <"_", R, "q1">
-		]>
-		"q1" => State.<"q1", [
+		]
+		"q1" => [
 			"1" => <"1", R, "q1">
 			"0" => <"1", R, "q2">
-		]>
-		"q2" => State.<"q2", [
+		]
+		"q2" => [
 			"1" => <"1", R, "q2">
 			"_" => <"_", L, "q3">
-		]>
-		"q3" => State.<"q3", [
+		]
+		"q3" => [
 			"1" => <"0", L, "q4">,
-		]>
-		"q4" => State.<"q4", [
+		]
+		"q4" => [
 			"1" => <"1", L, "q4">
 			"_" => <"1", R, "q5">
-		]>
-		"q5" => State.<"q5", [
+		]
+		"q5" => [
 			"1" => <"1", L, "accept">
 			"0" => <"0", L, "accept">
-		]>
-		"accept" => State.<label: "accept">
-		"reject" => State.<label: "reject">
+		]
+		"accept" => [=>]
+		"reject" => [=>]
 	]
 
 	#? f(x, y) = x - y; x,y € N0; x >= y
 	#? input: w0z; w,z base 1 representation of x and y
 	#? output: wz0
 	"unary_dif" => [
-		"initial" => State.<"initial", [
+		"initial" => [
 			"0" => <"0", R, "initial">
 			"1" => <"1", R, "initial">
 			"_" => <"_", L, "b">
-		]>
-		"b" => State.<"b", [
+		]
+		"b" => [
 			"0" => <"0", L, "accept">
 			"1" => <"_", L, "c">
-		]>
-		"c" => State.<"c", [
+		]
+		"c" => [
 			"1" => <"1", L, "c">
 			"0" => <"0", L, "d">
-		]>
-		"d" => State.<"d", [
+		]
+		"d" => [
 			"0" => <"0", L, "d">
 			"1" => <"0", L, "initial">
-		]>
-		"accept" => State.<label: "accept">
-		"reject" => State.<label: "reject">
+		]
+		"accept" => [=>]
+		"reject" => [=>]
 	]
 
 	#? Right bitshift
 	"bitshift_right" => [
-		"initial" => State.<"initial", [
+		"initial" => [
 			"0" => <"0", R, "initial">
 			"1" => <"1", R, "initial">
 			"_" => <"_", L, "b">
-		]>
-		"b" => State.<"b", [
+		]
+		"b" => [
 			"0" => <"_", R, "c">
 			"1" => <"_", R, "d">
 			"_" => <"0", L, "accept">
-		]>
-		"c" => State.<"c", [
+		]
+		"c" => [
 			"_" => <"0", L, "e">
-		]>
-		"d" => State.<"d", [
+		]
+		"d" => [
 			"_" => <"1", L, "e">
-		]>
-		"e" => State.<"e", [
+		]
+		"e" => [
 			"_" => <"_", L, "b">
-		]>
-		"accept" => State.<label: "accept">
-		"reject" => State.<label: "reject">
+		]
+		"accept" => [=>]
+		"reject" => [=>]
 	]
 
 	#? Increase by one
 	"bit_increment" => [
-		"initial" => State.<"initial", [
+		"initial" => [
 			"0" => <"0", R, "initial">
 			"1" => <"1", R, "initial">
 			"_" => <"_", L, "b">
-		]>
-		"b" => State.<"b", [
+		]
+		"b" => [
 			"1" => <"1", L, "b">
 			"0" => <"1", R, "c">
-		]>
-		"c" => State.<"c", [
+		]
+		"c" => [
 			"0" => <"0", R, "c">
 			"1" => <"0", R, "c">
 			"_" => <"_", L, "accept">
-		]>
-		"accept" => State.<label: "accept">
-		"reject" => State.<label: "reject">
+		]
+		"accept" => [=>]
+		"reject" => [=>]
 	]
 
 	#? Indefinitely increase by one
 	"bit_counter" => [
-		"initial" => State.<"initial", [
+		"initial" => [
 			"0" => <"0", R, "initial">
 			"1" => <"1", R, "initial">
 			"_" => <"_", L, "b">
-		]>
-		"b" => State.<"b", [
+		]
+		"b" => [
 			"1" => <"1", L, "b">
 			"0" => <"1", R, "c">
-		]>
-		"c" => State.<"c", [
+		]
+		"c" => [
 			"0" => <"0", R, "c">
 			"1" => <"0", R, "c">
 			"_" => <"_", L, "b">
-		]>
-		"accept" => State.<label: "accept">
-		"reject" => State.<label: "reject">
+		]
+		"accept" => [=>]
+		"reject" => [=>]
 	]
 
 ]
 
-machine Machine <- Machine.<states: STATES_PRESETS."bitshift_right">
+#? Convert preset to a Machine
+#? preset: primitive data
+presetToMachine(preset [Text=>[Text=>Transition]]) => Machine {
+	states [Text=>State]
+	for stateLabel => transitions in preset do {
+		states +<- [stateLabel => State.<stateLabel, transitions>]
+	}
+	=> Machine.<states>
+}
+
+machine Machine <- presetToMachine(MACHINES_PRESETS."bit_counter")
 
 tape [Text] <- "011001" / ""
 configuration Configuration <- Configuration.<tape, 0, tape._count , machine.states."initial">
