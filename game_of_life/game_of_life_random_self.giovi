@@ -16,7 +16,7 @@ const REDRAW Bool <- true
 const USE_GRADIENTS Bool <- true
 
 #? Character for each life stage from dead to alive
-const LIFE_STAGES [Text] <- [ "  " "░░" "▒▒" "▓▓" "██" ]
+const LIFE_STAGES [Text] <- [ "  ", "░░", "▒▒", "▓▓", "██" ]
 
 #? Codex for traslating a 3x2 matrix into a braille character.
 #? Each braille character has its own binary representation
@@ -27,14 +27,14 @@ const CODEX Text <- "⠀⠠⠐⠰⠈⠨⠘⠸⠄⠤⠔⠴⠌⠬⠜⠼⠂⠢⠒�
 
 #? Directions to use when checking for neighbours
 const DIRS [[Int]] <- [
-	[-1, -1]
-	[-1, 0]
-	[-1, 1]
-	[0, 1]
-	[1, 1]
-	[1, 0]
-	[1, -1]
-	[0, -1]
+	[-1, -1],
+	[-1, 0],
+	[-1, 1],
+	[0, 1],
+	[1, 1],
+	[1, 0],
+	[1, -1],
+	[0, -1],
 ]
 
 State <

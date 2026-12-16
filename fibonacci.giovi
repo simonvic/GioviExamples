@@ -21,7 +21,7 @@ fibonacciGoldenRatio(n Int) => Int {
 #? @return fibonacci of sequence at n
 fibonacciBottomUp(n Int) => Int {
 	if n = 0 | n = 1 do => n
-	cache [Int] <- [1 1]
+	cache [Int] <- [1, 1]
 	for i in 2..n do {
 		cache.{i - 2} + cache.{i - 1} ->+ cache
 	}
@@ -43,7 +43,7 @@ fibonacciAssociativeMemoIter(n Int) => Int {
 #? @param n = value of fibonacci to find
 #? @return fibonacci sequence at n
 fibonacciMemoIter(n Int) => Int {
-	cache [Int] <- [1 1]
+	cache [Int] <- [1, 1]
 	# NOTE: arrays indexes are 0-based
 	for i in 2..n-1 do {
 		cache +<- cache.{i - 1} + cache.{i - 2}

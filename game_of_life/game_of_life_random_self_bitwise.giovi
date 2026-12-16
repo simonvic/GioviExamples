@@ -13,7 +13,7 @@ const MAX_ITERATION <- -1
 const REDRAW <- true
 
 #? Character for each life stage from dead to alive
-const LIFE_STAGES [Text] <- [ "  " "░░" "▒▒" "▓▓" "██" ]
+const LIFE_STAGES [Text] <- [ "  ", "░░", "▒▒", "▓▓", "██" ]
 
 const PRINT_RAW <- false
 
@@ -26,14 +26,14 @@ const CODEX <- "⠀⠠⠐⠰⠈⠨⠘⠸⠄⠤⠔⠴⠌⠬⠜⠼⠂⠢⠒⠲⠊�
 
 #? Directions to use when checking for neighbours
 const DIRS <- [
-	[-1 -1]
-	[-1 0]
-	[-1 1]
-	[0 1]
-	[1 1]
-	[1 0]
-	[1 -1]
-	[0 -1]
+	[-1, -1],
+	[-1, 0],
+	[-1, 1],
+	[0, 1],
+	[1, 1],
+	[1, 0],
+	[1, -1],
+	[0, -1],
 ]
 
 struct State <

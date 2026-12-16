@@ -31,5 +31,5 @@ mergesort(a [Int], level Int default 0) => [Int] {
 	=> merge(sortedL, sortedR, level + 1)
 }
 
-mergesort([39 2 87 7 280 59 0 3 593 74 96 3 38 2 4 6 10 83]) -> _out
+mergesort([39, 2, 87, 7, 280, 59, 0, 3, 593, 74, 96, 3, 38, 2, 4, 6, 10, 83]) -> _out
 

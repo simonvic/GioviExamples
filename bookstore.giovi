@@ -79,8 +79,8 @@ toRowHTML(book Book) => Text {
 
 
 
-author1 Author <- <"Simone" "Vicinanza" 22n>
-author2 Author <- <"Mario" "Rossi" 35n>
+author1 Author <- <"Simone", "Vicinanza", 22n>
+author2 Author <- <"Mario", "Rossi", 35n>
 shelf [Book] <- [
 	Book.<
 		title: "Giovi for dummies"
@@ -88,7 +88,7 @@ shelf [Book] <- [
 		author: author1
 		price: 0.0
 		pageCount: 69n
-	>
+	>,
 
 	Book.<
 		title: "How to make a new Language"
@@ -99,7 +99,7 @@ shelf [Book] <- [
 		author: author2
 		price: 6.9
 		pageCount: 420n
-	>
+	>,
 
 	Book.<
 		title: "How to make a new Language | 2 edition"
@@ -111,7 +111,7 @@ shelf [Book] <- [
 		author: author2
 		price: 4.2
 		pageCount: 690n
-	>
+	>,
 
 	Book.<
 		title: "Story of a bored programmer"
@@ -123,7 +123,7 @@ shelf [Book] <- [
 		>
 		price: 10.5
 		pageCount: 120n
-	>
+	>,
 ]
 
 # shelfToText(shelf) -> _out

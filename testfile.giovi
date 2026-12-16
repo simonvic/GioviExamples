@@ -48,16 +48,16 @@ _out <- default
 _out <- _
 
 ai [Int] <- [
-	69 69i
-	0xFFFFFF # hex
-	0o777 # octal
-	0b1000_1000_0101 # binary
+	69, 69i,
+	0xFFFFFF, # hex
+	0o777, # octal
+	0b1000_1000_0101, # binary
 ]
 
 ar [Real] <- [
-	6.9 69r
-	1e+10 1e-10 1e10 # exponent notation
-	0x1e10p69 # hex exponent
+	6.9, 69r,
+	1e+10, 1e-10, 1e10, # exponent notation
+	0x1e10p69, # hex exponent
 ]
 
 aT [Text] <- [
@@ -95,12 +95,12 @@ Color <
 
 Color + ColorRGBA <a Int>
 
-=> <a b<c d>
-=> <a {b>c} d>
-=> <a:a b:b c:c>
+=> <a, b<c, d>
+=> <a, b>c, d>
+=> <a:a, b:b, c:c>
 => Color.<>
-=> Color.<1 2 3>
-=> Color.<r:1 g:2 b:3>
+=> Color.<1, 2, 3>
+=> Color.<r:1, g:2, b:3>
 
 Car <
 	paint Color default <r:255 g:255 b:255>

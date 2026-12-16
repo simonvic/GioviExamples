@@ -131,11 +131,11 @@ getEdgesOrderedByIncreasingCost(graph [Text => [Text => Int]]) => [[Text]] {
 		for u => [v => cost] in edges do {
 			if cost < minCost do {
 				cost -> minCost
-				[u v] -> minEdge
+				[u, v] -> minEdge
 			}
 		}
-		if minEdge = ["" ""] do break
-		[minEdge.0 minEdge.1] ->+ sorted
+		if minEdge = ["", ""] do break
+		[minEdge.0, minEdge.1] ->+ sorted
 		minEdge.1 ->- edges.{minEdge.0}
 		sorted -> _out
 	}
