@@ -282,10 +282,27 @@ const MACHINES_PRESETS [Text => [Text => [Text => Transition]]] <- [
 
 ]
 
-machine Machine <- Machine.fromPreset(MACHINES_PRESETS."bit_counter")
+choice Text
+repeat {
+	"Select a machine preset:" -> _out
+	for presetName in MACHINES_PRESETS do {
+		"- $presetName" -> _out
+	}
+	"> " ->+ _out
+	_in -> choice
+	if choice in MACHINES_PRESETS do {
+		break
+	} else {
+		"The preset $choice is not available" -> _out
+		choice <- default
+	}
+}
+
+machine Machine <- Machine.fromPreset(MACHINES_PRESETS.{choice})
 machine.toPrettyText() -> _out
 
-tape [Text] <- "011001" / ""
+"Enter initial tape value: " ->+ _out
+tape [Text] <- _in / ""
 configuration Configuration <- Configuration.<tape, 0, tape._count , machine.states."initial">
 
 "=== Computing" -> _out
