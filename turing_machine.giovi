@@ -149,10 +149,9 @@ const STATES_PRESETS [Text => [Text => State]] <- [
 		"reject" => State.<label: "reject">
 	],
 
-	#?
-	# f(x, y) = x + y; x,y € N0;
-	# input: w0z; w,z base 1 representation of x and y
-	# output: wz0
+	#? f(x, y) = x + y; x,y € N0;
+	#? input: w0z; w,z base 1 representation of x and y
+	#? output: wz0
 	"unary_sum" => [
 		"initial" => State.<"initial", [
 			"1" => <"_", R, "q1">
@@ -180,10 +179,9 @@ const STATES_PRESETS [Text => [Text => State]] <- [
 		"reject" => State.<label: "reject">
 	]
 
-	#?
-	# f(x, y) = x - y; x,y € N0; x >= y
-	# input: w0z; w,z base 1 representation of x and y
-	# output: wz0
+	#? f(x, y) = x - y; x,y € N0; x >= y
+	#? input: w0z; w,z base 1 representation of x and y
+	#? output: wz0
 	"unary_dif" => [
 		"initial" => State.<"initial", [
 			"0" => <"0", R, "initial">
