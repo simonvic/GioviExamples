@@ -157,7 +157,6 @@ state [[Int ** columns] ** rows]
 Ansi.erase(2) ->+ _out
 for r in 0..rows - 1 do {
 	for c in 0..columns - 1 do {
-		Ansi.moveTo(0, 0)
 		#currentGen.toBraille() -> _out
 		currentGen.state.{r}.{c} <- Random.integer() % 4
 	}
