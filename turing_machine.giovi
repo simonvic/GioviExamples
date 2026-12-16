@@ -45,6 +45,30 @@ State <
 Machine <
 	#? States mapped by their label
 	states [Text => State]
+
+	#? Build a machine from a preset
+	#? preset: primitive data
+	fromPreset(preset [Text=>[Text=>Transition]]) => Machine {
+		states [Text=>State]
+		for stateLabel => transitions in preset do {
+			states +<- [stateLabel => <stateLabel, transitions>]
+		}
+		=> Machine.<states>
+	}
+
+	#? Build prettified text representation of the machine
+	self toPrettyText() => Text {
+		"=== Machine\n" -> pretty Text
+		for label => state in self.states do {
+			"- $label\n" ->+ pretty
+			for input => transition in state.transitions do {
+				"|--($input -> ${transition.output},${transition.direction})--> ${transition.newStateLabel}\n" ->+ pretty
+			}
+			"\n" ->+ pretty
+		}
+		=> pretty
+	}
+
 >
 
 #? Current configuration of the machine
@@ -60,33 +84,19 @@ Configuration <
 
 	#? Current machine state
 	state State
->
 
-#? Pretty print of a machine
-#? @param machine
-#? @return pretty text
-prettyMachine(machine Machine) => Text {
-	"=== Machine\n" -> pretty Text
-	for label => state in machine.states do {
-		"- $label\n" ->+ pretty
-		for input => transition in state.transitions do {
-			"|--($input -> ${transition.output},${transition.direction})--> ${transition.newStateLabel}\n" ->+ pretty
-		}
-		"\n" ->+ pretty
+	#? Pretty print of a machine configuration
+	#? @param machine
+	#? @return pretty text
+	self toPrettyText() => Text {
+		pretty Text <- "|"
+		for t in self.tape do "$t|" ->+ pretty
+		pretty +<- "\n " + "  "^self.pointer + "^"
+		pretty +<- "\n " + "  "^self.pointer + self.state.label
+		=> pretty
 	}
-	=> pretty
-}
 
-#? Pretty print of a machine configuration
-#? @param machine
-#? @return pretty text
-prettyConf(conf Configuration) => Text {
-	pretty Text <- "|"
-	for t in conf.tape do "$t|" ->+ pretty
-	pretty +<- "\n " + "  "^conf.pointer + "^"
-	pretty +<- "\n " + "  "^conf.pointer + "${conf.state.label}"
-	=> pretty
-}
+>
 
 #? Perform a computational pass
 #? @param machine
@@ -145,61 +155,6 @@ const MACHINES_PRESETS [Text => [Text => [Text => Transition]]] <- [
 			"0" => <"0", L, "accept">
 			"1" => <"1", L, "accept">
 			"_" => <"_", L, "accept">
-		]
-		"accept" => [=>]
-		"reject" => [=>]
-	]
-
-	#? f(x, y) = x + y; x,y € N0;
-	#? input: w0z; w,z base 1 representation of x and y
-	#? output: wz0
-	"unary_sum" => [
-		"initial" => [
-			"1" => <"_", R, "q1">
-		]
-		"q1" => [
-			"1" => <"1", R, "q1">
-			"0" => <"1", R, "q2">
-		]
-		"q2" => [
-			"1" => <"1", R, "q2">
-			"_" => <"_", L, "q3">
-		]
-		"q3" => [
-			"1" => <"0", L, "q4">,
-		]
-		"q4" => [
-			"1" => <"1", L, "q4">
-			"_" => <"1", R, "q5">
-		]
-		"q5" => [
-			"1" => <"1", L, "accept">
-			"0" => <"0", L, "accept">
-		]
-		"accept" => [=>]
-		"reject" => [=>]
-	]
-
-	#? f(x, y) = x - y; x,y € N0; x >= y
-	#? input: w0z; w,z base 1 representation of x and y
-	#? output: wz0
-	"unary_dif" => [
-		"initial" => [
-			"0" => <"0", R, "initial">
-			"1" => <"1", R, "initial">
-			"_" => <"_", L, "b">
-		]
-		"b" => [
-			"0" => <"0", L, "accept">
-			"1" => <"_", L, "c">
-		]
-		"c" => [
-			"1" => <"1", L, "c">
-			"0" => <"0", L, "d">
-		]
-		"d" => [
-			"0" => <"0", L, "d">
-			"1" => <"0", L, "initial">
 		]
 		"accept" => [=>]
 		"reject" => [=>]
@@ -270,26 +225,71 @@ const MACHINES_PRESETS [Text => [Text => [Text => Transition]]] <- [
 		"reject" => [=>]
 	]
 
+	#? f(x, y) = x + y; x,y € N0;
+	#? input: w0z; w,z base 1 representation of x and y
+	#? output: wz0
+	"unary_sum" => [
+		"initial" => [
+			"1" => <"_", R, "q1">
+		]
+		"q1" => [
+			"1" => <"1", R, "q1">
+			"0" => <"1", R, "q2">
+		]
+		"q2" => [
+			"1" => <"1", R, "q2">
+			"_" => <"_", L, "q3">
+		]
+		"q3" => [
+			"1" => <"0", L, "q4">,
+		]
+		"q4" => [
+			"1" => <"1", L, "q4">
+			"_" => <"1", R, "q5">
+		]
+		"q5" => [
+			"1" => <"1", L, "accept">
+			"0" => <"0", L, "accept">
+		]
+		"accept" => [=>]
+		"reject" => [=>]
+	]
+
+	#? f(x, y) = x - y; x,y € N0; x >= y
+	#? input: w0z; w,z base 1 representation of x and y
+	#? output: wz0
+	"unary_dif" => [
+		"initial" => [
+			"0" => <"0", R, "initial">
+			"1" => <"1", R, "initial">
+			"_" => <"_", L, "b">
+		]
+		"b" => [
+			"0" => <"0", L, "accept">
+			"1" => <"_", L, "c">
+		]
+		"c" => [
+			"1" => <"1", L, "c">
+			"0" => <"0", L, "d">
+		]
+		"d" => [
+			"0" => <"0", L, "d">
+			"1" => <"0", L, "initial">
+		]
+		"accept" => [=>]
+		"reject" => [=>]
+	]
+
 ]
 
-#? Convert preset to a Machine
-#? preset: primitive data
-presetToMachine(preset [Text=>[Text=>Transition]]) => Machine {
-	states [Text=>State]
-	for stateLabel => transitions in preset do {
-		states +<- [stateLabel => State.<stateLabel, transitions>]
-	}
-	=> Machine.<states>
-}
-
-machine Machine <- presetToMachine(MACHINES_PRESETS."bit_counter")
+machine Machine <- Machine.fromPreset(MACHINES_PRESETS."bit_counter")
+machine.toPrettyText() -> _out
 
 tape [Text] <- "011001" / ""
 configuration Configuration <- Configuration.<tape, 0, tape._count , machine.states."initial">
 
-prettyMachine(machine) -> _out
 "=== Computing" -> _out
-prettyConf(configuration) -> _out
+configuration.toPrettyText() -> _out
 if not ITERATIVE do {
 	"Press [Enter] to start" -> _out
 	_in -> _out
@@ -307,7 +307,7 @@ repeat {
 	}
 	produce(machine, configuration) -> configuration
 	"" -> _out
-	prettyConf(configuration) -> _out
+	configuration.toPrettyText() -> _out
 	if configuration.state.label {
 		= "accept" do {
 			"accepted" -> _out
