@@ -7,4 +7,5 @@
 "Formfeed: (\f)" -> _out
 "Backspace: (\b)" -> _out
 "Return: (\r)" -> _out
-"Unicode 4269: (\u4269)" -> _out
+"Unicode 1F4A9: (\u{1F4A9})" -> _out
+"Unicode D83D + DCA9: (\u{D83D}\u{DCA9})" -> _out

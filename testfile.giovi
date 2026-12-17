@@ -65,7 +65,7 @@ aT [Text] <- [
 	"{
 	this is a "text block"
 	escape sequences:
-		\\ \b \t \n \f \r \s \uFFFF 😀
+		\\ \b \t \n \f \r \s \u{1F4A9} \u{D83D}\u{DCA9} 💩
 	interpolation:
 		$foo
 		${foo}
@@ -76,7 +76,7 @@ aT [Text] <- [
 	'{
 	this is a 'exact text block'
 	escape sequences:
-		\\ \b \t \n \f \r \s \uFFFF 😀
+		\\ \b \t \n \f \r \s \u{1F4A9} \u{D83D}\u{DCA9} 💩
 	}',
 ]
 
